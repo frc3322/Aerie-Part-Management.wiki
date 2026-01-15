@@ -43,6 +43,22 @@ This guide covers everything you need to know to contribute to the Aerie Part Ma
 
 3. **Set Up Configuration**
 
+   **Option 1: Interactive Configuration (Quick)**
+
+   Use the configuration helper:
+   ```bash
+   cd backend
+   uv run python create_config.py
+   ```
+
+   When prompted, set:
+   - FLASK_ENV: `development`
+   - DATABASE_URL: `sqlite:///parts_dev.db`
+   - CORS_ORIGINS: `http://localhost:5173`
+   - LOG_LEVEL: `DEBUG`
+
+   **Option 2: Manual Configuration**
+
    Create `backend/config.json` for local development:
    ```json
    {

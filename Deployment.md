@@ -181,7 +181,23 @@ If you prefer manual setup or are using a different platform:
 
 3. **Configure Production Settings**
 
-   Create `backend/config.json`:
+   **Option 1: Interactive Configuration (Recommended)**
+
+   Use the built-in configuration helper:
+   ```bash
+   cd /opt/part-management/backend
+   uv run python create_config.py
+   ```
+
+   This will guide you through setting up all required configuration options including:
+   - Secret key (automatically generated)
+   - Onshape API credentials
+   - Database settings
+   - CORS origins for your domain
+
+   **Option 2: Manual Configuration**
+
+   Alternatively, create `backend/config.json` manually:
 
    ```json
    {

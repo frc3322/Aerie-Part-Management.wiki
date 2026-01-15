@@ -59,9 +59,29 @@ cd ..
 npm install
 ```
 
-### 4. Configure the Application (Optional)
+### 4. Configure the Application (Recommended)
 
-Create a `config.json` file in the `backend` directory for custom configuration:
+#### Option 1: Interactive Configuration Helper (Recommended)
+
+Use the built-in configuration helper to create your `config.json`:
+
+```bash
+cd backend
+uv run python create_config.py
+```
+
+This interactive script will guide you through:
+- Generating a secure `SECRET_KEY`
+- Setting up Onshape API credentials
+- Configuring database connection
+- Setting CORS origins
+- Customizing upload settings
+
+The script will save your configuration to `backend/config.json`.
+
+#### Option 2: Manual Configuration
+
+Alternatively, create a `config.json` file manually in the `backend` directory:
 
 ```json
 {
@@ -72,6 +92,11 @@ Create a `config.json` file in the `backend` directory for custom configuration:
   "ONSHAPE_ACCESS_KEY": "your-onshape-access-key",
   "ONSHAPE_SECRET_KEY": "your-onshape-secret-key"
 }
+```
+
+**Note**: Generate a secure `SECRET_KEY` with:
+```bash
+python3 -c "import secrets; print(secrets.token_hex(32))"
 ```
 
 See the [Configuration Guide](Configuration) for all available options.

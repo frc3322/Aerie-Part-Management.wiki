@@ -13,13 +13,60 @@ This guide covers all configuration options for the Aerie Part Management System
 - [Security Settings](#security-settings)
 - [Logging Configuration](#logging-configuration)
 
+## Quick Setup: Interactive Configuration Helper
+
+**The easiest way to configure the application** is to use the built-in interactive configuration helper:
+
+```bash
+cd backend
+uv run python create_config.py
+```
+
+This script will:
+- ✅ Guide you through all configuration options with descriptions
+- ✅ Automatically generate a secure `SECRET_KEY`
+- ✅ Prompt for Onshape API credentials
+- ✅ Set up database, CORS, and other settings
+- ✅ Save the configuration to `backend/config.json`
+- ✅ Load existing configuration if you've already set it up
+- ✅ Allow you to use defaults for non-critical settings
+
+**Example session:**
+```
+CONFIG HELPER: Part Management System Configuration Creator
+============================================================
+No existing config.json found. Starting with defaults...
+
+Configuration Options:
+------------------------------
+
+SECRET_KEY:
+  Description: Secret key for Flask sessions and security (should be random and kept secret)
+  Default: a1b2c3d4e5f6g7h8...
+  Current: Not set
+  Enter new value (or press Enter for default): [Press Enter to use generated key]
+
+ONSHAPE_ACCESS_KEY:
+  Description: Onshape access key for drawing downloads
+  Default:
+  Current: Not set
+  Enter new value (or press Enter for default): your_access_key_here
+
+USE_DEFAULTS_FOR_REST:
+  Description: Use default values for all remaining configuration settings
+  Default: false (will prompt for each setting)
+  Use defaults for remaining settings? (y/N): y
+
+SUCCESS: Configuration saved to config.json
+```
+
 ## Configuration Methods
 
-The application supports three configuration methods with the following precedence (highest to lowest):
+The application supports multiple configuration methods with the following precedence (highest to lowest):
 
 1. **Command-line arguments** (highest priority)
 2. **Environment variables**
-3. **config.json file**
+3. **config.json file** (recommended - use `create_config.py` to generate)
 4. **Default values** (lowest priority)
 
 ### Example of Precedence
