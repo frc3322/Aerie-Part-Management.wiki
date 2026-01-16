@@ -6,6 +6,7 @@ This guide covers deploying the Aerie Part Management System in production envir
 
 - [Deployment Options](#deployment-options)
 - [Linux Server Deployment (Automated)](#linux-server-deployment-automated)
+- [Cloudflare Tunnel Deployment](#cloudflare-tunnel-deployment)
 - [Manual Production Setup](#manual-production-setup)
 - [Server Deployment with Systemd](#server-deployment-with-systemd)
 - [Docker Deployment](#docker-deployment)
